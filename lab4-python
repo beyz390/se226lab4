@@ -1,0 +1,76 @@
+
+tasks = {}
+
+number_tasks = int(input("enter number of tasks: "))
+
+for i in range(number_tasks):
+    task_name = input("enter task name: ")
+    numberof_deps = int(input(f"how many dependencies for {task_name}? "))
+
+    deps = []
+    for j in range(numberof_deps):
+        dep = input(f"enter dependency {j + 1}: ")
+        deps.append(dep)
+
+    tasks[task_name] = deps
+
+print("\ntask structure:")
+for task, deps in tasks.items():
+    print(f"{task} -> {deps}")
+
+print("\ninitial tasks (with no dependencies):")
+no_dep_tasks = []
+for task, deps in tasks.items():
+    if len(deps) == 0:
+        no_dep_tasks.append(task)
+
+if len(no_dep_tasks) == 0:
+    print("None")
+else:
+    for t in no_dep_tasks:
+        print(t)
+
+print("\nexecution order:")
+
+completed = set()
+execution_order = []
+
+
+while True:
+    added_athing = False
+
+    for task, deps in tasks.items():
+        if task in completed:
+            continue
+
+
+        all_deps_done = True
+        for dep in deps:
+            if dep not in completed:
+                all_deps_done = False
+                break
+
+        if all_deps_done:
+            completed.add(task)
+            execution_order.append(task)
+            added_athing = True
+
+    if not added_athing:
+        break
+
+
+for i, task in enumerate(execution_order):
+    print(f"Step {i + 1}: {task}")
+
+
+if len(completed) == len(tasks):
+    print("\nall the tasks are completed successfully")
+else:
+    if len(execution_order) == 0:
+        print("no task can be started.")
+
+    print("ERROR:dependency detected!")
+    print("these tasks could not be completed:")
+    for task in tasks:
+        if task not in completed:
+            print(task)
